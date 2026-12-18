@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { supabase } from './lib/supabase'
+import Foot from './Foot'
 
 /* =========================
    ICONS
@@ -201,7 +202,8 @@ function App() {
   // LOGIN / SIGN UP PAGE
   if (!user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4">
+      <div className="flex min-h-screen flex-col bg-slate-950">
+        <div className="flex flex-1 items-center justify-center px-4">
         <div className="w-full max-w-sm">
           <div className="mb-8 flex flex-col items-center gap-3 text-center">
             <Logo />
@@ -276,13 +278,15 @@ function App() {
             </button>
           </p>
         </div>
+        </div>
+        <Foot/>
       </div>
     )
   }
 
   // TASKS PAGE
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
       <header className="border-b border-slate-800 bg-slate-900/60">
         <div className="mx-auto flex max-w-2xl items-center justify-between px-4 py-4">
           <Logo />
@@ -298,7 +302,7 @@ function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-2xl px-4 py-10">
+      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-10">
         <div className="mb-6">
           <h1 className="text-2xl font-semibold text-white">My tasks</h1>
           <p className="mt-1 text-sm text-slate-400">
@@ -396,6 +400,7 @@ function App() {
           </ul>
         )}
       </main>
+      <Foot/>
     </div>
   )
 }
