@@ -4,6 +4,11 @@ A full-stack task management app with user authentication. Each user can create,
 
 **🔗 Live demo:** [task-manager-phi-sandy.vercel.app](https://task-manager-phi-sandy.vercel.app/)
 
+> **Try it without signing up:** use the demo account below.
+>
+> Email: `demo.taskmanager@demo.com`  
+> Password: `demotaskmanager123`
+
 ![Tasks page](docs/tasks.png)
 
 ## Features
