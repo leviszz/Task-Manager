@@ -16,8 +16,13 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          status=$(curl -s -o /dev/null -w "%{http_code}" \
-            "$SUPABASE_URL/rest/v1/tasks?select=id&limit=1" \
-            -H "apikey: $SUPABASE_ANON_KEY")
+          # remove any spaces or line breaks copied by accident
+          url=$(printf '%s' "$SUPABASE_URL" | tr -d '[:space:]')
+          key=$(printf '%s' "$SUPABASE_ANON_KEY" | tr -d '[:space:]')
+          echo "URL ends with: ${url: -12} | key length: ${#key} | key starts with: ${key:0:15}"
+
+          status=$(curl -s -o /tmp/body.txt -w "%{http_code}" \
+            "$url/rest/v1/tasks?select=id&limit=1" \
+            -H "apikey: $key")
           echo "Supabase answered with HTTP $status"
-          if [ "$status" != "200" ]; then exit 1; fi
+          if [ "$status" != "200" ]; then cat /tmp/body.txt; exit 1; fi
