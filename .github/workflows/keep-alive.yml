@@ -18,6 +18,6 @@ jobs:
         run: |
           status=$(curl -s -o /dev/null -w "%{http_code}" \
             "$SUPABASE_URL/rest/v1/tasks?select=id&limit=1" \
-            -H "apikey: $SUPABASE_ANON_KEY"
+            -H "apikey: $SUPABASE_ANON_KEY")
           echo "Supabase answered with HTTP $status"
           if [ "$status" != "200" ]; then exit 1; fi
